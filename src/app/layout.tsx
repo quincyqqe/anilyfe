@@ -1,17 +1,15 @@
 import { Metadata, Viewport } from 'next';
-import { Nunito } from 'next/font/google';
+import { Inter } from 'next/font/google';
 
 import { Providers } from '@/providers/providers';
 import { buildMetadata, SITE_URL } from '@/lib/utils/metadata';
 
 import './globals.css';
 
-import { Background } from '@/components/effects/background';
-
-const nunito = Nunito({
+const inter = Inter({
   subsets: ['latin', 'cyrillic'],
   display: 'swap',
-  variable: '--font-nunito',
+  variable: '--font-inter',
 });
 
 export const metadata: Metadata = {
@@ -26,16 +24,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: '#09090b',
+  themeColor: '#090a0d',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`dark ${nunito.className}`}>
+    <html lang="ru" className={`dark bg-background font-sans ${inter.variable}`}>
       <body>
-        <Background />
         <div className="relative z-10">
           <Providers>{children}</Providers>
         </div>

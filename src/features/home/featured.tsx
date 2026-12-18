@@ -1,5 +1,6 @@
 'use client';
 
+import Image from '@/components/ui/image';
 import { Promotion } from '@/features/home/types/promotion';
 import Autoplay from 'embla-carousel-autoplay';
 import Fade from 'embla-carousel-fade';
@@ -81,7 +82,7 @@ const Featured = ({ promotions }: FeaturedProps) => {
 
   return (
     <section
-      className="relative w-full h-dvh overflow-hidden embla"
+      className="relative h-dvh min-h-[720px] w-full overflow-hidden embla sm:min-h-[780px]"
       aria-roledescription="carousel"
       aria-label="Рекомендуемые релизы"
     >
@@ -101,15 +102,51 @@ const Featured = ({ promotions }: FeaturedProps) => {
         </div>
       </div>
 
-      <div className="absolute inset-0 pointer-events-none bg-linear-to-b from-black/50 via-black/30 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-background/55 via-background/15 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[78%] bg-linear-to-t from-background via-background/85 to-transparent md:h-[68%]" />
 
-      <div className="absolute inset-0 z-10 flex items-end md:items-center pb-24 sm:pb-28 md:pb-0">
+      <div className="absolute inset-0 z-10 flex items-end pb-24 sm:pb-28 md:items-center md:pb-0">
         <div className="container mx-auto px-4 sm:px-6">
           <div
             key={selectedIndex}
-            className="flex flex-col lg:flex-row items-center lg:items-end text-center lg:text-left gap-6 md:gap-10 lg:gap-14"
+            className="grid items-center gap-8 text-center md:gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16 lg:text-left xl:grid-cols-[minmax(0,1fr)_360px]"
           >
             <Info release={current.release} description={current.description} />
+
+            {current.release.poster?.optimized?.src && (
+              <div className="relative mx-auto hidden aspect-[3/4] w-full max-w-[330px] animate-[hero-poster-in_850ms_cubic-bezier(.16,1,.3,1)_both] lg:block xl:max-w-[360px]">
+                <div className="absolute -inset-8 rounded-[2rem] border border-white/[0.08]" />
+                <div className="absolute -inset-4 rounded-[1.75rem] border border-white/[0.08]" />
+                <div className="absolute inset-0 rotate-[3deg] overflow-hidden rounded-2xl border border-white/15 bg-card shadow-[0_36px_100px_-30px_rgba(0,0,0,.9)] transition-transform duration-700 hover:rotate-0">
+                  <Image
+                    src={`${process.env.NEXT_PUBLIC_MEDIA_URL}${current.release.poster.optimized.src}`}
+                    alt={`${current.release.name.main} — постер`}
+                    fill
+                    quality={85}
+                    loading="eager"
+                    fetchPriority="high"
+                    sizes="(max-width: 1280px) 320px, 360px"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/30 to-transparent px-5 pb-5 pt-20 text-left">
+                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+                      Выбор KAIRO
+                    </p>
+                    <p className="mt-2 line-clamp-1 font-serif text-xl font-bold text-white">
+                      {current.release.name.main}
+                    </p>
+                  </div>
+                </div>
+                <div className="absolute -right-6 top-8 rounded-xl border border-white/10 bg-card/90 px-4 py-3 text-left shadow-xl backdrop-blur-xl">
+                  <p className="font-serif text-lg font-bold text-primary">
+                    {current.release.year}
+                  </p>
+                  <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
+                    Смотреть сейчас
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -31,9 +31,9 @@ const Badges = ({ release }: { release: Anime }) => {
       {release.age_rating && <Badge label={release.age_rating.label} bold />}
 
       {release.is_in_production && (
-        <div className="flex items-center gap-2 rounded-xl border border-green-500/20 bg-green-500/10 px-3.5 py-2">
-          <span className="h-2 w-2 rounded-full bg-green-400 animate-pulse" />
-          <span className="text-sm font-semibold text-green-400">Онгоинг</span>
+        <div className="flex items-center gap-2 rounded-xl border border-primary/20 bg-primary/5 px-3.5 py-2">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
+          <span className="text-sm font-semibold text-primary">Онгоинг</span>
         </div>
       )}
     </div>
