@@ -25,7 +25,7 @@ const AnimeCard = ({ anime }: Props) => {
         render={<Link href={`/anime/${anime.alias}`} />}
       >
         <div className="group relative flex flex-col">
-          <div className="relative aspect-2/3 w-full overflow-hidden rounded-lg">
+          <div className="relative aspect-2/3 w-full overflow-hidden rounded-[18px] border border-white/[0.08] bg-card shadow-[0_12px_35px_-22px_rgba(0,0,0,.8)] transition-[border-color,box-shadow,transform] duration-500 group-hover:-translate-y-1 group-hover:border-primary/35 group-hover:shadow-[0_22px_55px_-24px_rgba(0,0,0,.9)]">
             <div className="absolute inset-0">
               <Image
                 src={`${MEDIA_URL}${poster}`}
@@ -33,19 +33,26 @@ const AnimeCard = ({ anime }: Props) => {
                 fill
                 quality={75}
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 15vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
               />
             </div>
 
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-100" />
+
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex size-12 -translate-x-1/2 -translate-y-1/2 scale-90 items-center justify-center rounded-full border border-white/20 bg-black/35 text-white opacity-0 shadow-xl backdrop-blur-md transition-all duration-300 group-hover:scale-100 group-hover:opacity-100"
+            >
+              <Play className="ml-0.5 size-4 fill-current" />
+            </span>
 
             <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-2 p-2">
               {anime.is_in_production ? (
                 <Badge
                   variant="secondary"
-                  className="h-5 gap-1.5 rounded-md border-emerald-400/15 bg-black/65 px-2 text-[9px] font-semibold uppercase tracking-wider text-emerald-300/90"
+                  className="h-6 gap-1.5 rounded-full border border-primary/20 bg-black/60 px-2.5 text-[9px] font-bold uppercase tracking-wider text-primary backdrop-blur-md"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <span className="size-1.5 rounded-full bg-primary" />
                   Онгоинг
                 </Badge>
               ) : (
@@ -56,7 +63,7 @@ const AnimeCard = ({ anime }: Props) => {
                 {anime.type?.description && (
                   <Badge
                     variant="secondary"
-                    className="h-5 rounded-md border-white/10 bg-black/55 px-1.5 text-[10px] font-medium text-white/85"
+                    className="h-5 rounded-md border-white/10 bg-black/55 px-2 text-[10px] font-medium text-white/90 backdrop-blur-md"
                   >
                     {anime.type.description}
                   </Badge>
@@ -65,7 +72,7 @@ const AnimeCard = ({ anime }: Props) => {
                 {anime.age_rating?.label && (
                   <Badge
                     variant="secondary"
-                    className="h-5 rounded-md border-white/10 bg-black/55 px-1.5 text-[10px] font-medium text-white/85"
+                    className="h-5 rounded-md border-white/10 bg-black/55 px-2 text-[10px] font-medium text-white/90 backdrop-blur-md"
                   >
                     {anime.age_rating.label}
                   </Badge>
@@ -74,8 +81,8 @@ const AnimeCard = ({ anime }: Props) => {
             </div>
 
             {anime.latest_episode && (
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-center p-2.5 opacity-0 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100">
-                <span className="flex items-center gap-1.5 rounded-md bg-white/15 px-2 py-1 text-[10px] font-semibold text-white">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-center p-3 opacity-100 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                <span className="flex items-center gap-1.5 rounded-full border border-white/15 bg-black/45 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md">
                   <Play className="h-2.5 w-2.5 fill-white" />
                   {anime.latest_episode.ordinal} эп.
                 </span>
@@ -83,7 +90,7 @@ const AnimeCard = ({ anime }: Props) => {
             )}
           </div>
 
-          <h3 className="mt-2 line-clamp-2 px-0.5 text-[13px] font-semibold leading-snug text-white/85 transition-colors duration-300 group-hover:text-primary">
+          <h3 className="mt-3 line-clamp-2 px-0.5 font-serif text-sm font-semibold leading-snug text-foreground/90 transition-colors duration-300 group-hover:text-primary">
             {title}
           </h3>
         </div>

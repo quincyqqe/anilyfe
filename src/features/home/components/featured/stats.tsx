@@ -6,21 +6,21 @@ const Stats = ({ release }: { release: Anime }) => {
     <div className="flex flex-wrap gap-4 justify-center md:justify-start max-sm:hidden">
       {release.added_in_users_favorites != null && (
         <Stat
-          icon={<Heart className="w-4 h-4 text-red-400" />}
+          icon={<Heart className="w-4 h-4 text-primary" />}
           value={release.added_in_users_favorites}
           label="в избранном"
         />
       )}
       {release.added_in_watching_collection != null && (
         <Stat
-          icon={<Eye className="w-4 h-4 text-blue-400" />}
+          icon={<Eye className="w-4 h-4 text-primary/80" />}
           value={release.added_in_watching_collection}
           label="смотрят"
         />
       )}
       {release.added_in_planned_collection != null && (
         <Stat
-          icon={<Bookmark className="w-4 h-4 text-yellow-400" />}
+          icon={<Bookmark className="w-4 h-4 text-primary/60" />}
           value={release.added_in_planned_collection}
           label="в планах"
         />

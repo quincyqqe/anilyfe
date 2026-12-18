@@ -19,7 +19,7 @@ const RandomFranchises = ({ animeList }: Props) => {
             <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-primary">
               Франшизы
             </p>
-            <h2 className="text-2xl font-black text-white md:text-4xl">Популярные франшизы</h2>
+            <h2 className="text-2xl font-black text-foreground md:text-4xl">Популярные франшизы</h2>
           </div>
         </div>
 
@@ -33,7 +33,7 @@ const RandomFranchises = ({ animeList }: Props) => {
                 key={franchise.id}
                 href={`/franchises/${franchise.id}`}
                 aria-label={`Открыть франшизу ${franchise.name}`}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/4 bg-[oklch(0.1_0.016_285/0.35)] transition-colors duration-400 hover:border-primary/20 sm:flex-row"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card/50 transition-colors duration-400 hover:border-primary/20 sm:flex-row"
               >
                 <div className="relative h-48 w-full shrink-0 overflow-hidden sm:h-auto sm:w-38.75">
                   {imageSrc && (
@@ -49,8 +49,8 @@ const RandomFranchises = ({ animeList }: Props) => {
                     className="pointer-events-none absolute inset-0"
                     style={{
                       background: [
-                        'linear-gradient(to bottom, transparent 50%, rgba(10,10,18,0.95) 100%)',
-                        'linear-gradient(to right, transparent 48%, rgba(10,10,18,0.58) 82%, rgba(10,10,18,0.96) 100%)',
+                        'linear-gradient(to bottom, transparent 50%, color-mix(in oklab, var(--background) 95%, transparent) 100%)',
+                        'linear-gradient(to right, transparent 48%, color-mix(in oklab, var(--background) 58%, transparent) 82%, color-mix(in oklab, var(--background) 96%, transparent) 100%)',
                       ].join(', '),
                     }}
                   />
@@ -74,31 +74,31 @@ const RandomFranchises = ({ animeList }: Props) => {
                   </div>
 
                   <div className="min-w-0">
-                    <h3 className="line-clamp-2 text-[15px] font-bold leading-snug text-white transition-colors group-hover:text-primary">
+                    <h3 className="line-clamp-2 text-[15px] font-bold leading-snug text-foreground transition-colors group-hover:text-primary">
                       {franchise.name}
                     </h3>
                     {franchise.name_english && (
-                      <p className="mt-1 line-clamp-1 text-[12px] text-white/40">
+                      <p className="mt-1 line-clamp-1 text-[12px] text-foreground/40">
                         {franchise.name_english}
                       </p>
                     )}
                   </div>
 
                   <div className="flex items-center justify-between gap-4">
-                    <div className="flex flex-wrap items-center gap-3 text-[12px] text-white/50">
+                    <div className="flex flex-wrap items-center gap-3 text-[12px] text-foreground/50">
                       <span className="flex items-center gap-1.5">
                         <Clock3 className="h-3.5 w-3.5" />
                         {franchise.total_duration}
                       </span>
                       {franchise.rating !== null && (
-                        <span className="flex items-center gap-1.5 text-amber-300">
+                        <span className="flex items-center gap-1.5 text-primary">
                           <Star className="h-3.5 w-3.5 fill-current" />
                           {franchise.rating.toFixed(1)}
                         </span>
                       )}
                     </div>
 
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/65 transition-colors duration-300 group-hover:border-primary/30 group-hover:bg-primary/12 group-hover:text-primary sm:h-10 sm:w-10 sm:rounded-2xl">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary text-muted-foreground transition-colors duration-300 group-hover:border-primary/30 group-hover:bg-primary/10 group-hover:text-primary sm:h-10 sm:w-10 sm:rounded-2xl">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
@@ -121,8 +121,8 @@ const Badge = ({
 }) => {
   const styles = {
     primary: 'border-primary/20 bg-primary/15 text-primary uppercase tracking-wide',
-    sky: 'border-sky-500/20 bg-sky-500/10 text-sky-300',
-    emerald: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-300',
+    sky: 'border-border bg-secondary text-muted-foreground',
+    emerald: 'border-border bg-secondary text-foreground/75',
   };
 
   return (
